@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "726188233245",
+    "project_id": "beacon-f1364",
+    "storage_bucket": "beacon-f1364.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:726188233245:android:e270e4779ba13b710d2cf4",
+        "android_client_info": {
+          "package_name": "com.beacon.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXLqaXaCMdP5MYlOZX5rTJgXQKEWCvanU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

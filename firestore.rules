@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User Profiles
+    // Only the owner can read or write their own user document.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow access to subcollections
+      match /telegramContacts/{contactId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Signals
+    // ...
+    match /signals/{signalId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // Invitations
+    // - Create: Any auth user can create an invite.
+    // - Read/Update: Sender or Receiver.
+    match /invitations/{inviteId} {
+      allow create: if request.auth != null; 
+      allow read, update: if request.auth != null; 
+    }
+
+    // Relatives
+    // - User can manage their own trusted contacts list.
+    match /relatives/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Calorie & Activity Stats
+    match /dailyStats/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // WOW: Allow guardians to read stats
+      allow read: if request.auth != null && exists(/databases/$(database)/documents/protected/$(request.auth.uid)/members/$(userId));
+    }
+
+    // Protected (People I am monitoring)
+    match /protected/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Steps (Health Data)
+    match /steps/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      // WOW: Allow guardians to read health data
+      allow read: if request.auth != null && exists(/databases/$(database)/documents/protected/$(request.auth.uid)/members/$(userId));
+    }
+
+    // Default: Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

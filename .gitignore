@@ -1,0 +1,41 @@
+# JetBrains IDE
+.idea/
+*.iml
+out/
+.kotlin/
+
+# Android
+build/
+.gradle/
+local.properties
+capture/
+*.apk
+*.apks
+
+# KMP
+.kotlin/
+composeApp/build/
+
+# Node/Firebase
+node_modules/
+functions/lib/
+functions/node_modules/
+firebase-debug.log
+firebase-debug.*.log
+*.local
+deploy_debug.log
+deploy_final_try.log
+firebase_projects.txt
+firebase_status_check.txt
+final_check_status.log
+firebase_list_check.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other
+build_*.txt
+*.log
+*.png
+*.log

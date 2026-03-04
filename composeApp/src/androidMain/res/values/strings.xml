@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BEACON</string>
+    <!-- Firebase Manual Configuration -->
+    <string name="google_app_id" translatable="false">1:726188233245:android:e270e4779ba13b710d2cf4</string>
+    <string name="google_api_key" translatable="false">AIzaSyCXLqaXaCMdP5MYlOZX5rTJgXQKEWCvanU</string>
+    <string name="firebase_database_url" translatable="false">https://beacon-f1364.firebaseio.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">726188233245</string>
+    <string name="project_id" translatable="false">beacon-f1364</string>
+    <string name="default_web_client_id" translatable="false"></string>
+</resources>
